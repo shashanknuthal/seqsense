@@ -30,7 +30,10 @@ def load_window(file_storage):
     values = np.genfromtxt(io.StringIO(raw), delimiter=",", dtype=np.float32)
     if values.ndim == 1:
         values = values.reshape(1, -1)
-    values = values[~np.isnan(values).all(axis=1)]
+    if values.shape == (129, 9) and np.isnan(values[0]).all():
+        header = raw.splitlines()[0].split(',')
+        if [column.strip() for column in header] == CHANNELS:
+            values = values[1:]
     if values.shape != (128, 9) or not np.isfinite(values).all():
         raise ValueError("Upload a CSV containing exactly 128 rows and 9 numeric columns, in the documented channel order.")
     return values
