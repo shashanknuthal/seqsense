@@ -6,6 +6,15 @@ SeqSense is a machine learning application for classifying human activity from s
 >
 > **Results provenance:** The benchmark values and experiment findings below are taken from previously reported experiments and have not been independently reproduced against original checkpoints or metric files. Use the provided scripts to reproduce results before treating them as verified.
 
+## Interface previews
+
+Source-based illustrations, not captured screenshots or measured outputs.
+
+![Activity prediction](docs/interface-preview-1.svg)
+
+![Prediction output](docs/interface-preview-2.svg)
+
+
 ## Features
 
 - UCI HAR preprocessing from the nine raw inertial-signal channels
