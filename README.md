@@ -1,10 +1,10 @@
 # SeqSense: Sequence Classification for Human Activity Recognition
 
-SeqSense is a Git-ready starter project for classifying human activity from smartphone inertial sensor windows. It implements a 1-D CNN, vanilla RNN, LSTM, GRU, and CNN-LSTM comparison, a training/evaluation pipeline, and a Flask interface for CSV window predictions.
+SeqSense is a machine learning application for classifying human activity from smartphone inertial sensor windows. It implements a 1-D CNN, vanilla RNN, LSTM, GRU, and CNN-LSTM comparison, a training/evaluation pipeline, and a Flask interface for CSV window predictions.
 
-> **Research prototype:** This is not a health, safety, or clinical product. The model scores depend on the UCI HAR dataset and may not transfer to different devices, sensor placements, or populations.
+> **Intended use and limitations:** This is not a health, safety, or clinical product. The model scores depend on the UCI HAR dataset and may not transfer to different devices, sensor placements, or populations.
 >
-> **Results provenance:** The benchmark values and experiment findings below are transcribed from the project brief and have not been independently reproduced against original checkpoints or metric files. Use the provided scripts to reproduce results before treating them as verified.
+> **Results provenance:** The benchmark values and experiment findings below are taken from previously reported experiments and have not been independently reproduced against original checkpoints or metric files. Use the provided scripts to reproduce results before treating them as verified.
 
 ## Features
 
@@ -69,7 +69,7 @@ python app.py
 
 Open <http://127.0.0.1:5000>. Upload a CSV containing exactly 128 rows and 9 numeric columns in this order: `body_acc_x`, `body_acc_y`, `body_acc_z`, `body_gyro_x`, `body_gyro_y`, `body_gyro_z`, `total_acc_x`, `total_acc_y`, `total_acc_z`.
 
-## Model comparison reported in the project brief
+## Previously reported model comparison
 
 | Model | Accuracy | Macro-F1 | Parameters | Train time | Epochs | CPU latency/window |
 |---|---:|---:|---:|---:|---:|---:|
@@ -79,20 +79,20 @@ Open <http://127.0.0.1:5000>. Upload a CSV containing exactly 128 rows and 9 num
 | LSTM | 90.13% | 0.902 | 52,870 | 52.2 s | 17 | 1.82 ms |
 | GRU | 89.62% | 0.897 | 39,750 | 131.2 s | 17 | 3.67 ms |
 
-The brief reports that the CNN performed best on this benchmark. Its main error was confusion between `SITTING` and `STANDING`. The scores above are **reported, not independently verified**. They may differ from this scaffold because of implementation details, preprocessing, hardware timing, and seed behavior. Re-run the training and update the table from generated metric files before publishing results as reproduced.
+Previously reported results indicate that the CNN performed best on this benchmark. Its main error was confusion between `SITTING` and `STANDING`. The scores above are **reported, not independently verified**. They may differ from the current implementation because of implementation details, preprocessing, hardware timing, and seed behavior. Re-run the training and update the table from generated metric files before publishing results as reproduced.
 
 ## Sequence-dependency experiments
 
-The brief also reports two experiments:
+Two additional experiments were previously reported:
 
 1. **Context length on UCI HAR:** compare windows cropped to 16, 32, 64, and 128 samples. The reported recurrent results show LSTM/GRU improving as more context is available; the vanilla RNN peaked at 64 in this run.
 2. **Synthetic long-term memory:** a sequence begins with a class cue followed by random distractors. Reported LSTM and GRU results retained the cue at longer sequence lengths, while the vanilla RNN approached chance at 100–200 steps. A global-pooling CNN can detect the cue anywhere; that result is not evidence of recurrent memory.
 
-The detailed experiment driver and original `experiments.json` were not included in the brief, so these experiments are described but not implemented in this starter. Add the original script or request implementation before claiming these results are reproducible from this repository.
+The detailed experiment driver and original `experiments.json` are not available in this repository. These experiments are documented but not currently reproducible from the supplied code.
 
 ## Web app scope
 
-The supplied brief mentions live and uploaded-file predictions. This repository implements the **uploaded CSV window** path. Browser sensor streaming is not included: the UCI channels include processed body/total acceleration, so raw phone sensor events need a matching preprocessing pipeline before they can be fed to these models. Do not label the current app as real-time phone inference until that path exists and has been validated.
+This repository implements the **uploaded CSV window** path. Browser sensor streaming is not included: the UCI channels include processed body/total acceleration, so raw phone sensor events need a matching preprocessing pipeline before they can be fed to these models. Do not label the current app as real-time phone inference until that path exists and has been validated.
 
 ## Repository layout
 
@@ -124,4 +124,4 @@ Anguita, D., Ghio, A., Oneto, L., Parra, X., & Reyes-Ortiz, J. L. (2013). *A Pub
 - Include the official data source and a clear dataset preparation record.
 - Add the original dependency lock/config if available.
 - Choose a repository license only if all contributors agree to license the project publicly.
-- Confirm public attribution preferences with teammates; student IDs and guide placeholders are intentionally omitted.
+- Confirm contributor attribution and licensing permissions before publication.
